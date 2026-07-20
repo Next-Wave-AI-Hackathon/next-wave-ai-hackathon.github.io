@@ -8,6 +8,7 @@
 <meta property="og:title" content="Next Wave AI Hackathon">
 <meta property="og:description" content="A student-run AI hackathon in North Carolina for high school and college students.">
 <meta property="og:type" content="website">
+<meta name="theme-color" content="#050d1f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%8A%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,8 +33,11 @@
     font-family: 'Space Grotesk', system-ui, sans-serif;
     overflow-x: hidden;
     line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
   }
   .mono { font-family: 'JetBrains Mono', monospace; }
+  ::selection { background: rgba(34, 211, 238, 0.35); color: var(--foam); }
+  :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 4px; }
 
   /* ---------- nav ---------- */
   nav {
@@ -41,6 +45,7 @@
     display: flex; align-items: center; justify-content: space-between;
     padding: 14px 24px;
     background: rgba(5, 13, 31, 0.72);
+    -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid rgba(34, 211, 238, 0.12);
   }
@@ -50,7 +55,11 @@
   .nav-links { display: flex; gap: 22px; }
   .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.95rem; transition: color .2s; }
   .nav-links a:hover { color: var(--cyan); }
-  @media (max-width: 640px) { .nav-links { display: none; } }
+  @media (max-width: 640px) {
+    .nav-links { gap: 14px; }
+    .nav-links a { font-size: 0.85rem; }
+    .nav-links a.hide-sm { display: none; }
+  }
 
   /* ---------- hero ---------- */
   .hero {
@@ -64,6 +73,20 @@
       radial-gradient(800px 400px at 85% 30%, rgba(45, 212, 191, 0.10), transparent 60%),
       var(--deep);
   }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(rgba(143, 179, 217, 0.18) 1px, transparent 1px);
+    background-size: 28px 28px;
+    -webkit-mask-image: radial-gradient(720px 480px at 50% 38%, black 30%, transparent 75%);
+    mask-image: radial-gradient(720px 480px at 50% 38%, black 30%, transparent 75%);
+  }
+  .hero > * { position: relative; }
+  .orb {
+    position: absolute; border-radius: 50%; filter: blur(70px); pointer-events: none; opacity: 0.5;
+  }
+  .orb-1 { width: 340px; height: 340px; left: 8%; top: 18%; background: rgba(34, 211, 238, 0.22); animation: float 11s ease-in-out infinite; }
+  .orb-2 { width: 420px; height: 420px; right: 4%; bottom: 12%; background: rgba(167, 139, 250, 0.16); animation: float 15s ease-in-out infinite reverse; }
+  @keyframes float { 0%,100% { transform: translate(0,0); } 50% { transform: translate(24px,-30px); } }
   .pill {
     display: inline-flex; align-items: center; gap: 8px;
     border: 1px solid rgba(34, 211, 238, 0.35);
@@ -122,8 +145,12 @@
   .wave-track.slower { animation-duration: 30s; }
   @keyframes drift { from { transform: translateX(0); } to { transform: translateX(-1200px); } }
   @media (prefers-reduced-motion: reduce) {
-    .wave-track, .pill .dot { animation: none !important; }
+    .wave-track, .pill .dot, .orb, .cursor { animation: none !important; }
   }
+
+  /* scroll reveal (class applied by JS only when motion is OK) */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
 
   /* ---------- marquee ---------- */
   .marquee {
@@ -140,12 +167,15 @@
   @media (prefers-reduced-motion: reduce) { .marquee-inner { animation: none; } }
 
   /* ---------- sections ---------- */
-  section { max-width: 1060px; margin: 0 auto; padding: 90px 24px 20px; }
+  section { max-width: 1060px; margin: 0 auto; padding: 90px 24px 20px; scroll-margin-top: 40px; }
   .kicker { color: var(--cyan); letter-spacing: 0.2em; text-transform: uppercase; font-size: 0.8rem; font-weight: 700; }
   h2 { font-size: clamp(1.7rem, 4vw, 2.5rem); margin: 10px 0 18px; letter-spacing: -0.01em; }
   .lede { color: var(--muted); max-width: 700px; font-size: 1.08rem; }
 
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; margin-top: 40px; }
+  .grid-4 { grid-template-columns: 1fr; }
+  @media (min-width: 580px) { .grid-4 { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1000px) { .grid-4 { grid-template-columns: repeat(4, 1fr); } }
   .card {
     background: linear-gradient(180deg, rgba(14, 34, 66, 0.85), rgba(10, 26, 53, 0.85));
     border: 1px solid rgba(143, 179, 217, 0.16);
@@ -182,7 +212,8 @@
   .term-body { padding: 22px 24px 28px; font-family: 'JetBrains Mono', monospace; font-size: 0.92rem; color: #9fe8ff; }
   .term-body .ln { display: block; margin-bottom: 8px; }
   .term-body .p { color: var(--teal); }
-  .term-body .c { color: #5b7ea6; }
+  .term-body .c { color: #7297c2; }
+  .terminal { cursor: pointer; }
   .cursor { display: inline-block; width: 9px; height: 1.1em; background: var(--cyan); vertical-align: text-bottom; animation: blink 1s steps(1) infinite; }
   @keyframes blink { 50% { opacity: 0; } }
 
@@ -196,6 +227,7 @@
   }
   details[open] { border-color: rgba(34, 211, 238, 0.4); }
   summary { cursor: pointer; font-weight: 700; padding: 14px 0; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  summary::-webkit-details-marker { display: none; }
   summary::after { content: "+"; color: var(--cyan); font-size: 1.3rem; transition: transform .2s; }
   details[open] summary::after { transform: rotate(45deg); }
   details p { color: var(--muted); padding-bottom: 16px; }
@@ -243,13 +275,15 @@
   </a>
   <div class="nav-links">
     <a href="#about">About</a>
-    <a href="#expect">What to expect</a>
-    <a href="#who">Who can join</a>
+    <a class="hide-sm" href="#expect">What to expect</a>
+    <a class="hide-sm" href="#who">Who can join</a>
     <a href="#faq">FAQ</a>
   </div>
 </nav>
 
 <header class="hero" id="top">
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
   <div class="pill"><span class="dot"></span> Details dropping soon</div>
   <h1>NEXT <span class="grad">WAVE</span><br>AI HACKATHON</h1>
   <p class="tagline">A student-run AI hackathon in North Carolina — where high school and college builders team up to ship something real with AI.</p>
@@ -294,7 +328,7 @@
     No experience required. Seriously.
   </p>
 
-  <div class="terminal" aria-label="Terminal-style status display">
+  <div class="terminal" id="terminal" role="button" tabindex="0" aria-label="Terminal-style status display (interactive)" title="try clicking me">
     <div class="term-bar"><i></i><i></i><i></i></div>
     <div class="term-body">
       <span class="ln"><span class="p">$</span> nextwave status</span>
@@ -303,7 +337,7 @@
       <span class="ln"><span class="c"># date .................... in progress</span></span>
       <span class="ln"><span class="c"># judges & prizes ......... in progress</span></span>
       <span class="ln"><span class="c"># registration ............ not open yet</span></span>
-      <span class="ln"><span class="p">$</span> <span class="cursor"></span></span>
+      <span class="ln" id="term-prompt"><span class="p">$</span> <span id="term-input"></span><span class="cursor"></span></span>
     </div>
   </div>
 </section>
@@ -311,7 +345,7 @@
 <section id="expect">
   <div class="kicker">The plan</div>
   <h2>What to expect</h2>
-  <div class="grid">
+  <div class="grid grid-4">
     <div class="card">
       <div class="icon">⚡</div>
       <h3>Hack</h3>
@@ -395,5 +429,52 @@
   <p style="margin-top:8px;"><a href="https://github.com/Next-Wave-AI-Hackathon">github.com/Next-Wave-AI-Hackathon</a></p>
 </footer>
 
+<script>
+(function () {
+  var motionOK = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // scroll reveal
+  if (motionOK && 'IntersectionObserver' in window) {
+    var targets = document.querySelectorAll('.card, .kicker, section h2, .lede, .terminal, details, .notice-inner');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    targets.forEach(function (t) { t.classList.add('reveal'); io.observe(t); });
+  }
+
+  // terminal easter egg
+  var term = document.getElementById('terminal');
+  var input = document.getElementById('term-input');
+  var prompt = document.getElementById('term-prompt');
+  var played = false;
+  function run() {
+    if (played) return; played = true;
+    var cmd = 'nextwave register';
+    var i = 0;
+    var typer = setInterval(function () {
+      input.textContent = cmd.slice(0, ++i);
+      if (i >= cmd.length) {
+        clearInterval(typer);
+        setTimeout(function () {
+          var out1 = document.createElement('span');
+          out1.className = 'ln c';
+          out1.textContent = 'error: registration is not open yet.';
+          var out2 = document.createElement('span');
+          out2.className = 'ln c';
+          out2.textContent = 'hint: patience, surfer 🏄 — watch this space.';
+          prompt.before(out1, out2);
+          input.textContent = '';
+        }, 350);
+      }
+    }, motionOK ? 55 : 0);
+  }
+  term.addEventListener('click', run);
+  term.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); run(); }
+  });
+})();
+</script>
 </body>
 </html>
