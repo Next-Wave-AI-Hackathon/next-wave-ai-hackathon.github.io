@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Next Wave AI Hackathon — North Carolina</title>
+<meta name="description" content="A student-run AI hackathon in North Carolina for high school and college students. Details coming soon — ride the next wave.">
+<meta property="og:title" content="Next Wave AI Hackathon">
+<meta property="og:description" content="A student-run AI hackathon in North Carolina for high school and college students.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%8A%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --deep: #050d1f;
+    --navy: #0a1a35;
+    --card: #0e2242;
+    --cyan: #22d3ee;
+    --teal: #2dd4bf;
+    --blue: #60a5fa;
+    --foam: #e6f7ff;
+    --muted: #8fb3d9;
+    --accent-grad: linear-gradient(92deg, #22d3ee, #60a5fa 55%, #a78bfa);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--deep);
+    color: var(--foam);
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  /* ---------- nav ---------- */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 24px;
+    background: rgba(5, 13, 31, 0.72);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(34, 211, 238, 0.12);
+  }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: 0.02em; text-decoration: none; color: var(--foam); }
+  .logo svg { width: 28px; height: 28px; }
+  .logo span em { font-style: normal; background: var(--accent-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .nav-links { display: flex; gap: 22px; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.95rem; transition: color .2s; }
+  .nav-links a:hover { color: var(--cyan); }
+  @media (max-width: 640px) { .nav-links { display: none; } }
+
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 110px 20px 160px;
+    background:
+      radial-gradient(1100px 500px at 50% -10%, rgba(96, 165, 250, 0.16), transparent 65%),
+      radial-gradient(800px 400px at 85% 30%, rgba(45, 212, 191, 0.10), transparent 60%),
+      var(--deep);
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid rgba(34, 211, 238, 0.35);
+    background: rgba(34, 211, 238, 0.08);
+    color: var(--cyan);
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1);} 50% { opacity: .4; transform: scale(.8);} }
+  h1 {
+    margin: 26px 0 10px;
+    font-size: clamp(2.6rem, 8.5vw, 5.6rem);
+    line-height: 1.02;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  h1 .grad { background: var(--accent-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .tagline { font-size: clamp(1.05rem, 2.4vw, 1.35rem); color: var(--muted); max-width: 640px; margin: 14px auto 30px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 38px; }
+  .badge {
+    border: 1px solid rgba(143, 179, 217, 0.25);
+    background: rgba(14, 34, 66, 0.6);
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-size: 0.9rem;
+    color: var(--foam);
+  }
+  .badge b { color: var(--cyan); font-weight: 500; }
+  .cta-row { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+  .btn {
+    display: inline-block; text-decoration: none; font-weight: 700;
+    padding: 13px 28px; border-radius: 12px; font-size: 1rem;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary {
+    color: #04121f;
+    background: var(--accent-grad);
+    box-shadow: 0 8px 30px rgba(34, 211, 238, 0.35);
+  }
+  .btn-ghost {
+    color: var(--foam);
+    border: 1px solid rgba(143, 179, 217, 0.35);
+    background: rgba(14, 34, 66, 0.4);
+  }
+
+  /* animated waves at hero base */
+  .waves { position: absolute; bottom: -2px; left: 0; width: 100%; line-height: 0; pointer-events: none; }
+  .waves svg { width: 100%; height: 140px; display: block; }
+  .wave-track { animation: drift 14s linear infinite; }
+  .wave-track.slow { animation-duration: 22s; }
+  .wave-track.slower { animation-duration: 30s; }
+  @keyframes drift { from { transform: translateX(0); } to { transform: translateX(-1200px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .wave-track, .pill .dot { animation: none !important; }
+  }
+
+  /* ---------- marquee ---------- */
+  .marquee {
+    background: var(--navy);
+    border-top: 1px solid rgba(34, 211, 238, 0.15);
+    border-bottom: 1px solid rgba(34, 211, 238, 0.15);
+    overflow: hidden; white-space: nowrap;
+    padding: 12px 0;
+  }
+  .marquee-inner { display: inline-block; animation: scroll 28s linear infinite; }
+  @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .marquee span { color: var(--muted); font-size: 0.95rem; letter-spacing: 0.22em; text-transform: uppercase; margin: 0 26px; }
+  .marquee span::after { content: "🌊"; margin-left: 48px; }
+  @media (prefers-reduced-motion: reduce) { .marquee-inner { animation: none; } }
+
+  /* ---------- sections ---------- */
+  section { max-width: 1060px; margin: 0 auto; padding: 90px 24px 20px; }
+  .kicker { color: var(--cyan); letter-spacing: 0.2em; text-transform: uppercase; font-size: 0.8rem; font-weight: 700; }
+  h2 { font-size: clamp(1.7rem, 4vw, 2.5rem); margin: 10px 0 18px; letter-spacing: -0.01em; }
+  .lede { color: var(--muted); max-width: 700px; font-size: 1.08rem; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; margin-top: 40px; }
+  .card {
+    background: linear-gradient(180deg, rgba(14, 34, 66, 0.85), rgba(10, 26, 53, 0.85));
+    border: 1px solid rgba(143, 179, 217, 0.16);
+    border-radius: 16px;
+    padding: 26px 24px;
+    transition: transform .18s, border-color .18s;
+  }
+  .card:hover { transform: translateY(-4px); border-color: rgba(34, 211, 238, 0.45); }
+  .card .icon { font-size: 1.8rem; }
+  .card h3 { margin: 12px 0 8px; font-size: 1.15rem; }
+  .card p { color: var(--muted); font-size: 0.97rem; }
+  .tba {
+    display: inline-block; margin-left: 8px;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
+    color: var(--teal); border: 1px dashed rgba(45, 212, 191, 0.5);
+    border-radius: 6px; padding: 1px 7px; vertical-align: middle;
+    letter-spacing: 0.08em;
+  }
+
+  /* terminal card */
+  .terminal {
+    margin-top: 44px;
+    background: #071227;
+    border: 1px solid rgba(34, 211, 238, 0.25);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  }
+  .term-bar { display: flex; gap: 7px; padding: 12px 16px; background: rgba(14, 34, 66, 0.9); }
+  .term-bar i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+  .term-bar i:nth-child(1) { background: #ff5f57; }
+  .term-bar i:nth-child(2) { background: #febc2e; }
+  .term-bar i:nth-child(3) { background: #28c840; }
+  .term-body { padding: 22px 24px 28px; font-family: 'JetBrains Mono', monospace; font-size: 0.92rem; color: #9fe8ff; }
+  .term-body .ln { display: block; margin-bottom: 8px; }
+  .term-body .p { color: var(--teal); }
+  .term-body .c { color: #5b7ea6; }
+  .cursor { display: inline-block; width: 9px; height: 1.1em; background: var(--cyan); vertical-align: text-bottom; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* FAQ */
+  details {
+    border: 1px solid rgba(143, 179, 217, 0.16);
+    border-radius: 12px;
+    background: rgba(14, 34, 66, 0.5);
+    margin-bottom: 12px;
+    padding: 4px 20px;
+  }
+  details[open] { border-color: rgba(34, 211, 238, 0.4); }
+  summary { cursor: pointer; font-weight: 700; padding: 14px 0; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  summary::after { content: "+"; color: var(--cyan); font-size: 1.3rem; transition: transform .2s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { color: var(--muted); padding-bottom: 16px; }
+
+  /* notice */
+  .notice {
+    max-width: 1060px; margin: 70px auto 0; padding: 0 24px;
+  }
+  .notice-inner {
+    border: 1px dashed rgba(45, 212, 191, 0.45);
+    background: rgba(45, 212, 191, 0.06);
+    border-radius: 14px;
+    padding: 18px 22px;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .notice-inner b { color: var(--teal); }
+
+  footer {
+    margin-top: 90px;
+    border-top: 1px solid rgba(34, 211, 238, 0.12);
+    padding: 40px 24px 50px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  footer a { color: var(--cyan); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#top" aria-label="Next Wave AI Hackathon home">
+    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <path d="M2 22c4-8 8-8 12 0s8 8 12 0" stroke="url(#lg)" stroke-width="3" stroke-linecap="round"/>
+      <path d="M2 14c4-8 8-8 12 0s8 8 12 0" stroke="url(#lg)" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
+      <defs>
+        <linearGradient id="lg" x1="2" y1="16" x2="30" y2="16" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#22d3ee"/><stop offset="1" stop-color="#60a5fa"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <span>NEXT <em>WAVE</em></span>
+  </a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#expect">What to expect</a>
+    <a href="#who">Who can join</a>
+    <a href="#faq">FAQ</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="pill"><span class="dot"></span> Details dropping soon</div>
+  <h1>NEXT <span class="grad">WAVE</span><br>AI HACKATHON</h1>
+  <p class="tagline">A student-run AI hackathon in North Carolina — where high school and college builders team up to ship something real with AI.</p>
+  <div class="badges">
+    <div class="badge">📍 North Carolina · <b>venue TBA</b></div>
+    <div class="badge">🗓️ <b>Date TBA</b></div>
+    <div class="badge">🎓 High school + college</div>
+  </div>
+  <div class="cta-row">
+    <a class="btn btn-primary" href="#faq">Stay in the loop</a>
+    <a class="btn btn-ghost" href="https://github.com/Next-Wave-AI-Hackathon">Follow on GitHub</a>
+  </div>
+  <div class="waves" aria-hidden="true">
+    <svg viewBox="0 0 1200 140" preserveAspectRatio="none">
+      <g class="wave-track slower" opacity="0.25">
+        <path fill="#12305e" d="M0,70 C150,110 300,30 450,70 C600,110 750,30 900,70 C1050,110 1200,30 1350,70 C1500,110 1650,30 1800,70 C1950,110 2100,30 2250,70 L2400,70 L2400,140 L0,140 Z"/>
+      </g>
+      <g class="wave-track slow" opacity="0.45">
+        <path fill="#0e2a52" d="M0,85 C200,125 400,45 600,85 C800,125 1000,45 1200,85 C1400,125 1600,45 1800,85 C2000,125 2200,45 2400,85 L2400,140 L0,140 Z"/>
+      </g>
+      <g class="wave-track">
+        <path fill="#0a1a35" d="M0,100 C150,130 300,70 450,100 C600,130 750,70 900,100 C1050,130 1200,70 1350,100 C1500,130 1650,70 1800,100 C1950,130 2100,70 2250,100 L2400,100 L2400,140 L0,140 Z"/>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-inner">
+    <span>Build</span><span>Learn</span><span>Ship</span><span>Compete</span><span>Demo</span>
+    <span>Build</span><span>Learn</span><span>Ship</span><span>Compete</span><span>Demo</span>
+  </div>
+</div>
+
+<section id="about">
+  <div class="kicker">What is this?</div>
+  <h2>One weekend. Your best idea. <span style="background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent;">Powered by AI.</span></h2>
+  <p class="lede">
+    Next Wave is a hackathon being organized by students, for students, right here in North Carolina.
+    Bring a team (or find one there), pick a problem you care about, and spend the event building an
+    AI-powered project from scratch — then demo it to judges.
+    No experience required. Seriously.
+  </p>
+
+  <div class="terminal" aria-label="Terminal-style status display">
+    <div class="term-bar"><i></i><i></i><i></i></div>
+    <div class="term-body">
+      <span class="ln"><span class="p">$</span> nextwave status</span>
+      <span class="ln"><span class="c"># organizing team ......... assembled ✓</span></span>
+      <span class="ln"><span class="c"># venue ................... in progress</span></span>
+      <span class="ln"><span class="c"># date .................... in progress</span></span>
+      <span class="ln"><span class="c"># judges & prizes ......... in progress</span></span>
+      <span class="ln"><span class="c"># registration ............ not open yet</span></span>
+      <span class="ln"><span class="p">$</span> <span class="cursor"></span></span>
+    </div>
+  </div>
+</section>
+
+<section id="expect">
+  <div class="kicker">The plan</div>
+  <h2>What to expect</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="icon">⚡</div>
+      <h3>Hack</h3>
+      <p>Team up and build an AI project in one sprint — apps, agents, models, hardware, whatever you can dream up.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🧠</div>
+      <h3>Workshops <span class="tba">TBA</span></h3>
+      <p>Hands-on sessions to get you from zero to shipping, whether it's your first hackathon or your tenth.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🏆</div>
+      <h3>Judging & prizes <span class="tba">TBA</span></h3>
+      <p>Demo your project to a judging panel. Prize details will be announced as they're confirmed.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🤝</div>
+      <h3>People</h3>
+      <p>Meet ambitious builders from across NC. The team you meet here might be the one you start something with.</p>
+    </div>
+  </div>
+</section>
+
+<section id="who">
+  <div class="kicker">Who can join</div>
+  <h2>Made for students</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="icon">🏫</div>
+      <h3>High school students</h3>
+      <p>Never hacked before? Perfect. This event is built to be your on-ramp into building with AI.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎓</div>
+      <h3>College students</h3>
+      <p>Sharpen your skills, ship a portfolio piece, and mentor the next generation while you're at it.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🌱</div>
+      <h3>Total beginners</h3>
+      <p>You don't need to know how to code to start. Curiosity is the only prerequisite.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="kicker">Questions</div>
+  <h2>FAQ</h2>
+  <details>
+    <summary>When and where is it?</summary>
+    <p>The organizing team is finalizing the date and venue right now. Everything will be announced here and on our GitHub as soon as it's locked in.</p>
+  </details>
+  <details>
+    <summary>How much does it cost?</summary>
+    <p>Pricing details are being finalized — student hackathons are typically free to attend, and that's the goal here too. Check back soon.</p>
+  </details>
+  <details>
+    <summary>Do I need a team?</summary>
+    <p>Nope. You can come solo and form a team at the event, or bring friends. Team size rules will be posted with registration.</p>
+  </details>
+  <details>
+    <summary>Do I need to know how to code?</summary>
+    <p>No! Workshops and mentors will help you get started. Some of the best hackathon projects come from first-timers with fresh ideas.</p>
+  </details>
+  <details>
+    <summary>How do I register?</summary>
+    <p>Registration isn't open yet. When it is, the link will be right here at the top of this page.</p>
+  </details>
+</section>
+
+<div class="notice">
+  <div class="notice-inner">
+    🚧 <b>Heads up:</b> this site is brand new and the event is actively being planned.
+    Dates, venue, judges, and prizes will appear here as they're confirmed — anything not
+    listed yet simply isn't locked in. Watch this space.
+  </div>
+</div>
+
+<footer>
+  <p>Organized by students, for students. 🌊</p>
+  <p style="margin-top:8px;"><a href="https://github.com/Next-Wave-AI-Hackathon">github.com/Next-Wave-AI-Hackathon</a></p>
+</footer>
+
+</body>
+</html>
